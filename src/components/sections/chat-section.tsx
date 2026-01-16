@@ -66,7 +66,7 @@ export function ChatSection({ assistantId }: ChatSectionProps) {
 	};
 
 	return (
-		<div className="card-container p-6">
+		<div className="card-container p-6 flex-1 flex flex-col">
 			<div className="flex items-center justify-between mb-4">
 				<h2 className="text-xl font-semibold text-card-foreground">
 					Chat Simulado
@@ -81,7 +81,7 @@ export function ChatSection({ assistantId }: ChatSectionProps) {
 				</button>
 			</div>
 
-			<div className="h-96 border border-border rounded-lg flex flex-col">
+			<div className="flex-1 border border-border rounded-lg flex flex-col">
 				<div className="flex-1 p-4 overflow-y-auto space-y-4">
 					{messages.length === 0 ? (
 						<div className="text-center text-muted-foreground mt-16">

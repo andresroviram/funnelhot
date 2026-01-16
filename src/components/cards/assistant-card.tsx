@@ -106,13 +106,13 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 				<div className="flex items-center justify-between">
 					<span className="text-sm text-muted-foreground">Respuestas:</span>
 					<div className="flex space-x-1 text-xs">
-						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
+						<span className="card-background text-muted-foreground px-2 py-1 rounded">
 							C: {assistant.responseLength.short}%
 						</span>
-						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
+						<span className="card-background text-muted-foreground px-2 py-1 rounded">
 							M: {assistant.responseLength.medium}%
 						</span>
-						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
+						<span className="card-background text-muted-foreground px-2 py-1 rounded">
 							L: {assistant.responseLength.long}%
 						</span>
 					</div>

@@ -176,7 +176,7 @@ export function Step2({
 						/>
 					</div>
 
-					<div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+					<div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
 						<span className="text-sm font-medium text-gray-900 dark:text-gray-100">
 							Total:
 						</span>

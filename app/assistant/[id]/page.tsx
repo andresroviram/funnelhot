@@ -38,12 +38,12 @@ export default function AssistantTrainingPage({
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 				<AssistantHeader assistant={assistant} />
 
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-					<div className="space-y-8">
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+					<div className="space-y-8 flex flex-col min-h-120">
 						<TrainingSection assistantId={resolvedParams.id} />
 					</div>
 
-					<div className="space-y-8">
+					<div className="space-y-8 flex flex-col min-h-120">
 						<ChatSection assistantId={resolvedParams.id} />
 					</div>
 				</div>

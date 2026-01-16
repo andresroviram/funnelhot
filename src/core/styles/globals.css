@@ -1,48 +1,53 @@
 @import "tailwindcss";
 
 :root {
-	--background: 240 4.8% 95.9%;
-	--foreground: 240 10% 3.9%;
-	--card: 0 0% 100%;
-	--card-foreground: 240 10% 3.9%;
-	--popover: 0 0% 100%;
-	--popover-foreground: 240 10% 3.9%;
-	--primary: 240 9% 10%;
-	--primary-foreground: 0 0% 98%;
-	--secondary: 240 4.8% 95.9%;
-	--secondary-foreground: 240 5.9% 10%;
-	--muted: 240 4.8% 95.9%;
-	--muted-foreground: 240 3.8% 46.1%;
-	--accent: 240 4.8% 95.9%;
-	--accent-foreground: 240 5.9% 10%;
-	--destructive: 0 72.22% 50.59%;
-	--destructive-foreground: 0 0% 98%;
-	--border: 240 5.9% 90%;
-	--input: 240 5.9% 90%;
-	--ring: 240 5% 64.9%;
+	--background: #f8fafc;
+	--foreground: #0f172a;
+	--card: #ffffff;
+	--card-foreground: #0f172a;
+	--popover: #ffffff;
+	--popover-foreground: #0f172a;
+	--primary: #1e293b;
+	--primary-foreground: #f8fafc;
+	--secondary: #f1f5f9;
+	--secondary-foreground: #1e293b;
+	--muted: #f1f5f9;
+	--muted-foreground: #64748b;
+	--accent: #f1f5f9;
+	--accent-foreground: #1e293b;
+	--destructive: #dc2626;
+	--destructive-foreground: #ffffff;
+	--border: #e2e8f0;
+	--input: #e2e8f0;
+	--ring: #94a3b8;
 	--radius: 0.5rem;
+
+	--color-gray-50: #f9fafb;
 }
 
 .dark {
-	--background: 240 10% 3.9%;
-	--foreground: 0 0% 95%;
-	--card: 240 7% 8%;
-	--card-foreground: 0 0% 95%;
-	--popover: 240 7% 8%;
-	--popover-foreground: 0 0% 95%;
-	--primary: 0 0% 95%;
-	--primary-foreground: 240 5.9% 10%;
-	--secondary: 240 3.7% 15.9%;
-	--secondary-foreground: 0 0% 95%;
-	--muted: 240 3.7% 15.9%;
-	--muted-foreground: 240 5% 64.9%;
-	--accent: 240 3.7% 15.9%;
-	--accent-foreground: 0 0% 95%;
-	--destructive: 0 62.8% 30.6%;
-	--destructive-foreground: 0 85.7% 97.3%;
-	--border: 240 3.7% 15.9%;
-	--input: 240 3.7% 15.9%;
-	--ring: 240 4.9% 83.9%;
+	--background: #020617;
+	--foreground: #f1f5f9;
+	--card: #1e293b;
+	--card-foreground: #f1f5f9;
+	--popover: #1e293b;
+	--popover-foreground: #f1f5f9;
+	--primary: #f1f5f9;
+	--primary-foreground: #1e293b;
+	--secondary: #334155;
+	--secondary-foreground: #f1f5f9;
+	--muted: #334155;
+	--muted-foreground: #94a3b8;
+	--accent: #334155;
+	--accent-foreground: #f1f5f9;
+	--destructive: #b91c1c;
+	--destructive-foreground: #fef2f2;
+	--border: #334155;
+	--input: #334155;
+	--ring: #cbd5e1;
+	--radius: 0.5rem;
+
+	--color-gray-50: #374151;
 }
 
 body,
@@ -53,15 +58,39 @@ html {
 }
 
 .card-container {
-	background-color: hsl(var(--card));
-	border: 1px solid hsl(var(--border));
-	color: hsl(var(--card-foreground));
+	background-color: var(--card);
+	border: 1px solid var(--border);
+	color: var(--card-foreground);
 }
 
 .page-background {
-	background-color: hsl(var(--background));
-	color: hsl(var(--foreground));
+	background-color: var(--background);
+	color: var(--foreground);
 }
+
+.card-background {
+	background-color: var(--color-gray-50);
+}
+
+/* Skeleton styles */
+.skeleton-container {
+	background-color: var(--card);
+	border: 1px solid var(--border);
+	color: var(--card-foreground);
+}
+
+.skeleton-element {
+	background-color: var(--muted);
+}
+
+.skeleton-circle {
+	background-color: var(--muted);
+}
+
+.skeleton-text {
+	background-color: var(--muted);
+}
+
 * {
 	box-sizing: border-box;
 }

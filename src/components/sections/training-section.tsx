@@ -44,13 +44,13 @@ export function TrainingSection({ assistantId }: TrainingSectionProps) {
 	};
 
 	return (
-		<div className="card-container p-6">
+		<div className="card-container p-6 flex-1 flex flex-col">
 			<h2 className="text-xl font-semibold text-card-foreground mb-4">
 				Entrenamiento
 			</h2>
 
-			<div className="space-y-4">
-				<div>
+			<div className="flex-1 flex flex-col space-y-4">
+				<div className="flex-1 flex flex-col">
 					<label
 						htmlFor="rules"
 						className="block text-sm font-medium text-card-foreground mb-2"
@@ -66,8 +66,7 @@ export function TrainingSection({ assistantId }: TrainingSectionProps) {
 						value={rules}
 						onChange={(e) => setRules(e.target.value)}
 						placeholder="Ej: Eres un asistente especializado en ventas. Siempre sé cordial y enfócate en identificar necesidades del cliente antes de ofrecer productos..."
-						className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
-						rows={8}
+						className="flex-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
 					/>
 				</div>
 
