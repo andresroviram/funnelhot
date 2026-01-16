@@ -20,7 +20,7 @@ export function AssistantHeader({ assistant }: AssistantHeaderProps) {
 			<button
 				type="button"
 				onClick={() => router.push("/")}
-				className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-4 transition-colors border border-gray-300 rounded-full px-3 py-2 hover:bg-gray-50"
+				className="inline-flex items-center text-muted-foreground hover:text-foreground mb-4 transition-colors border border-border rounded-full px-3 py-2 hover:bg-accent"
 			>
 				<ArrowLeft className="w-4 h-4 mr-2" />
 				Volver a asistentes
@@ -31,8 +31,10 @@ export function AssistantHeader({ assistant }: AssistantHeaderProps) {
 					<Bot className="w-8 h-8 text-white" />
 				</div>
 				<div>
-					<h1 className="text-3xl font-bold text-gray-900">{assistant.name}</h1>
-					<div className="flex items-center space-x-4 mt-2 text-sm text-gray-600">
+					<h1 className="text-3xl font-bold text-foreground">
+						{assistant.name}
+					</h1>
+					<div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
 						<span>🌐 {assistant.language}</span>
 						<span>💬 {assistant.tone}</span>
 						<span>

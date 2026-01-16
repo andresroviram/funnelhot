@@ -71,10 +71,10 @@ export function Step2({
 	return (
 		<form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
 			<div>
-				<h3 className="text-lg font-medium text-gray-900 mb-4">
+				<h3 className="text-lg font-medium text-card-foreground mb-4">
 					Configuración de Respuestas
 				</h3>
-				<p className="text-sm text-gray-600 mb-4">
+				<p className="text-sm text-muted-foreground mb-4">
 					Define qué porcentaje de respuestas serán cortas, medianas o largas.
 					La suma debe ser 100%.
 				</p>
@@ -84,11 +84,11 @@ export function Step2({
 						<div className="flex items-center justify-between mb-2">
 							<label
 								htmlFor="short"
-								className="text-sm font-medium text-gray-700"
+								className="text-sm font-medium text-card-foreground"
 							>
 								Respuestas Cortas
 							</label>
-							<span className="text-sm text-gray-500">{short}%</span>
+							<span className="text-sm text-muted-foreground">{short}%</span>
 						</div>
 						<Controller
 							name="short"
@@ -101,7 +101,7 @@ export function Step2({
 									max="100"
 									step="5"
 									id="short"
-									className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+									className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
 									onChange={(e) =>
 										handlePercentageChange(
 											"short",
@@ -117,11 +117,11 @@ export function Step2({
 						<div className="flex items-center justify-between mb-2">
 							<label
 								htmlFor="medium"
-								className="text-sm font-medium text-gray-700"
+								className="text-sm font-medium text-card-foreground"
 							>
 								Respuestas Medianas
 							</label>
-							<span className="text-sm text-gray-500">{medium}%</span>
+							<span className="text-sm text-muted-foreground">{medium}%</span>
 						</div>
 						<Controller
 							name="medium"
@@ -134,7 +134,7 @@ export function Step2({
 									max="100"
 									step="5"
 									id="medium"
-									className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+									className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
 									onChange={(e) =>
 										handlePercentageChange(
 											"medium",
@@ -150,11 +150,11 @@ export function Step2({
 						<div className="flex items-center justify-between mb-2">
 							<label
 								htmlFor="long"
-								className="text-sm font-medium text-gray-700"
+								className="text-sm font-medium text-card-foreground"
 							>
 								Respuestas Largas
 							</label>
-							<span className="text-sm text-gray-500">{long}%</span>
+							<span className="text-sm text-muted-foreground">{long}%</span>
 						</div>
 						<Controller
 							name="long"
@@ -167,7 +167,7 @@ export function Step2({
 									max="100"
 									step="5"
 									id="long"
-									className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+									className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
 									onChange={(e) =>
 										handlePercentageChange("long", parseInt(e.target.value, 10))
 									}
@@ -176,11 +176,15 @@ export function Step2({
 						/>
 					</div>
 
-					<div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-						<span className="text-sm font-medium text-gray-700">Total:</span>
+					<div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+						<span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+							Total:
+						</span>
 						<span
 							className={`text-sm font-bold ${
-								total === 100 ? "text-green-600" : "text-red-600"
+								total === 100
+									? "text-green-600 dark:text-green-400"
+									: "text-red-600 dark:text-red-400"
 							}`}
 						>
 							{total}%
@@ -188,7 +192,7 @@ export function Step2({
 					</div>
 
 					{errors.short && (
-						<p className="text-sm text-red-600 flex items-center">
+						<p className="text-sm text-red-600 dark:text-red-400 flex items-center">
 							<AlertCircle className="w-4 h-4 mr-1" />
 							{errors.short.message}
 						</p>
@@ -210,18 +214,18 @@ export function Step2({
 								onBlur={field.onBlur}
 								name={field.name}
 								ref={field.ref}
-								className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+								className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-border bg-background rounded"
 							/>
 						)}
 					/>
 					<label
 						htmlFor="audioEnabled"
-						className="ml-2 block text-sm text-gray-900"
+						className="ml-2 block text-sm text-card-foreground"
 					>
 						Habilitar respuestas de audio
 					</label>
 				</div>
-				<p className="mt-1 text-sm text-gray-500">
+				<p className="mt-1 text-sm text-muted-foreground">
 					El asistente podrá generar respuestas en formato de audio además de
 					texto.
 				</p>
@@ -232,7 +236,7 @@ export function Step2({
 					type="button"
 					onClick={onPrevious}
 					disabled={isLoading}
-					className="inline-flex items-center px-4 py-2 bg-gray-600 border border-transparent rounded-md font-medium text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+					className="inline-flex items-center px-4 py-2 bg-muted border border-border rounded-md font-medium text-card-foreground hover:bg-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 				>
 					<ChevronLeft className="w-4 h-4 mr-2" />
 					Atrás
@@ -244,7 +248,7 @@ export function Step2({
 							type="button"
 							onClick={onCancel}
 							disabled={isLoading}
-							className="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+							className="inline-flex items-center px-4 py-2 bg-background border border-border rounded-md font-medium text-card-foreground hover:bg-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 						>
 							Cancelar
 						</button>

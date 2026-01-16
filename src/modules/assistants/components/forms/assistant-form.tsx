@@ -44,7 +44,7 @@ export function AssistantForm({ assistantId, onClose }: AssistantFormProps) {
 
 	if (assistantId && (error || !assistant)) {
 		return (
-			<div className="p-6 text-center text-red-600">
+			<div className="p-6 text-center text-red-600 dark:text-red-400">
 				Error al cargar el asistente
 			</div>
 		);

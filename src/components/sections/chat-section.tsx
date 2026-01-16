@@ -66,24 +66,26 @@ export function ChatSection({ assistantId }: ChatSectionProps) {
 	};
 
 	return (
-		<div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+		<div className="card-container p-6">
 			<div className="flex items-center justify-between mb-4">
-				<h2 className="text-xl font-semibold text-gray-900">Chat Simulado</h2>
+				<h2 className="text-xl font-semibold text-card-foreground">
+					Chat Simulado
+				</h2>
 				<button
 					type="button"
 					onClick={handleResetChat}
-					className="inline-flex items-center px-3 py-1 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors"
+					className="inline-flex items-center px-3 py-1 text-sm text-muted-foreground hover:text-card-foreground hover:bg-accent rounded-md transition-colors"
 				>
 					<RotateCcw className="w-4 h-4 mr-1" />
 					Reiniciar
 				</button>
 			</div>
 
-			<div className="h-96 border border-gray-200 rounded-lg flex flex-col">
+			<div className="h-96 border border-border rounded-lg flex flex-col">
 				<div className="flex-1 p-4 overflow-y-auto space-y-4">
 					{messages.length === 0 ? (
-						<div className="text-center text-gray-500 mt-16">
-							<Bot className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+						<div className="text-center text-muted-foreground mt-16">
+							<Bot className="w-12 h-12 mx-auto mb-3 text-muted-foreground opacity-50" />
 							<p>Inicia una conversación para probar tu asistente</p>
 						</div>
 					) : (
@@ -102,7 +104,7 @@ export function ChatSection({ assistantId }: ChatSectionProps) {
 									<p className="text-sm">{msg.content}</p>
 									<p
 										className={`text-xs mt-1 ${
-											msg.type === "user" ? "text-blue-200" : "text-gray-500"
+											msg.type === "user" ? "text-blue-200" : "opacity-70"
 										}`}
 									>
 										{msg.timestamp.toLocaleTimeString("es-ES", {
@@ -117,20 +119,20 @@ export function ChatSection({ assistantId }: ChatSectionProps) {
 
 					{isAssistantTyping && (
 						<div className="flex justify-start">
-							<div className="bg-gray-100 text-gray-900 px-4 py-2 rounded-lg">
+							<div className="bg-muted text-muted-foreground px-4 py-2 rounded-lg">
 								<div className="flex items-center space-x-1">
 									<div className="flex space-x-1">
-										<div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+										<div className="w-2 h-2 bg-muted-foreground opacity-60 rounded-full animate-bounce" />
 										<div
-											className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+											className="w-2 h-2 bg-muted-foreground opacity-60 rounded-full animate-bounce"
 											style={{ animationDelay: "0.1s" }}
 										/>
 										<div
-											className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+											className="w-2 h-2 bg-muted-foreground opacity-60 rounded-full animate-bounce"
 											style={{ animationDelay: "0.2s" }}
 										/>
 									</div>
-									<span className="text-xs text-gray-500 ml-2">
+									<span className="text-xs text-muted-foreground opacity-70 ml-2">
 										Escribiendo...
 									</span>
 								</div>

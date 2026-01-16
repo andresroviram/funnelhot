@@ -39,7 +39,7 @@ export function Step1({ onNext, initialData }: Step1Props) {
 			<div>
 				<label
 					htmlFor="name"
-					className="block text-sm font-medium text-gray-700 mb-2"
+					className="block text-sm font-medium text-card-foreground mb-2"
 				>
 					Nombre del asistente *
 				</label>
@@ -48,14 +48,14 @@ export function Step1({ onNext, initialData }: Step1Props) {
 					type="text"
 					id="name"
 					placeholder="Ej: Asistente de Ventas"
-					className={`w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+					className={`w-full px-3 py-2 border border-border bg-background text-card-foreground rounded-md shadow-sm placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
 						errors.name
 							? "border-red-300 focus:border-red-500 focus:ring-red-500"
 							: ""
 					}`}
 				/>
 				{errors.name && (
-					<p className="mt-1 text-sm text-red-600 flex items-center">
+					<p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center">
 						<AlertCircle className="w-4 h-4 mr-1" />
 						{errors.name.message}
 					</p>
@@ -65,14 +65,14 @@ export function Step1({ onNext, initialData }: Step1Props) {
 			<div>
 				<label
 					htmlFor="language"
-					className="block text-sm font-medium text-gray-700 mb-2"
+					className="block text-sm font-medium text-card-foreground mb-2"
 				>
 					Idioma *
 				</label>
 				<select
 					{...register("language")}
 					id="language"
-					className={`w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+					className={`w-full px-3 py-2 border border-border bg-background text-card-foreground rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
 						errors.language
 							? "border-red-300 focus:border-red-500 focus:ring-red-500"
 							: ""
@@ -84,7 +84,7 @@ export function Step1({ onNext, initialData }: Step1Props) {
 					<option value="Portugués">🇵🇹 Portugués</option>
 				</select>
 				{errors.language && (
-					<p className="mt-1 text-sm text-red-600 flex items-center">
+					<p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center">
 						<AlertCircle className="w-4 h-4 mr-1" />
 						{errors.language.message}
 					</p>
@@ -94,14 +94,14 @@ export function Step1({ onNext, initialData }: Step1Props) {
 			<div>
 				<label
 					htmlFor="tone"
-					className="block text-sm font-medium text-gray-700 mb-2"
+					className="block text-sm font-medium text-card-foreground mb-2"
 				>
 					Tono/Personalidad *
 				</label>
 				<select
 					{...register("tone")}
 					id="tone"
-					className={`w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+					className={`w-full px-3 py-2 border border-border bg-background text-card-foreground rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
 						errors.tone
 							? "border-red-300 focus:border-red-500 focus:ring-red-500"
 							: ""
@@ -114,7 +114,7 @@ export function Step1({ onNext, initialData }: Step1Props) {
 					<option value="Amigable">Amigable</option>
 				</select>
 				{errors.tone && (
-					<p className="mt-1 text-sm text-red-600 flex items-center">
+					<p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center">
 						<AlertCircle className="w-4 h-4 mr-1" />
 						{errors.tone.message}
 					</p>

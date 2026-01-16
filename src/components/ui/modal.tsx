@@ -38,7 +38,7 @@ export function Modal({
 					aria-label="Close modal"
 				/>
 
-				<div className="relative bg-white rounded-lg px-6 pt-5 pb-6 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:max-w-lg sm:w-full">
+				<div className="relative card-container rounded-lg px-6 pt-5 pb-6 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:max-w-lg sm:w-full">
 					{children}
 				</div>
 			</div>

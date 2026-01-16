@@ -49,15 +49,17 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 	};
 
 	return (
-		<div className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+		<div className="card-container p-6 hover:shadow-md transition-shadow rounded-lg">
 			<div className="flex items-start justify-between mb-4">
 				<div className="flex items-center space-x-3">
-					<div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+					<div className="w-12 h-12 bg-blue-500 dark:bg-blue-600 rounded-full flex items-center justify-center">
 						<Bot className="w-6 h-6 text-white" />
 					</div>
 					<div>
-						<h3 className="font-semibold text-gray-900">{assistant.name}</h3>
-						<p className="text-sm text-gray-500 flex items-center">
+						<h3 className="font-semibold text-card-foreground">
+							{assistant.name}
+						</h3>
+						<p className="text-sm text-muted-foreground flex items-center">
 							<Globe className="w-4 h-4 mr-1" />
 							{assistant.language}
 						</p>
@@ -67,7 +69,7 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 				<div className="flex items-center space-x-2">
 					<Link
 						href={`/assistant/edit/${assistant.id}`}
-						className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+						className="p-2 text-muted-foreground hover:text-green-600 dark:hover:text-green-600 hover:bg-gray-50 dark:hover:bg-gray-900/20 rounded-lg transition-colors"
 						title="Editar"
 					>
 						<Settings className="w-4 h-4" />
@@ -75,7 +77,7 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 					<button
 						type="button"
 						onClick={handleTrain}
-						className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+						className="p-2 text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
 						title="Entrenar"
 					>
 						<MessageSquare className="w-4 h-4" />
@@ -83,7 +85,7 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 					<button
 						type="button"
 						onClick={handleDelete}
-						className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+						className="p-2 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
 						title="Eliminar"
 					>
 						<Trash2 className="w-4 h-4" />
@@ -93,7 +95,7 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 
 			<div className="space-y-3">
 				<div className="flex items-center justify-between">
-					<span className="text-sm text-gray-500">Tono:</span>
+					<span className="text-sm text-muted-foreground">Tono:</span>
 					<span
 						className={`px-2 py-1 rounded-full text-xs font-medium ${getToneColor(assistant.tone)}`}
 					>
@@ -102,29 +104,29 @@ export function AssistantCard({ assistant }: AssistantCardProps) {
 				</div>
 
 				<div className="flex items-center justify-between">
-					<span className="text-sm text-gray-500">Respuestas:</span>
+					<span className="text-sm text-muted-foreground">Respuestas:</span>
 					<div className="flex space-x-1 text-xs">
-						<span className="bg-gray-100 px-2 py-1 rounded">
+						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
 							C: {assistant.responseLength.short}%
 						</span>
-						<span className="bg-gray-100 px-2 py-1 rounded">
+						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
 							M: {assistant.responseLength.medium}%
 						</span>
-						<span className="bg-gray-100 px-2 py-1 rounded">
+						<span className="bg-muted text-muted-foreground px-2 py-1 rounded">
 							L: {assistant.responseLength.long}%
 						</span>
 					</div>
 				</div>
 
 				<div className="flex items-center justify-between">
-					<span className="text-sm text-gray-500">Audio:</span>
-					<span className="text-sm text-gray-900">
+					<span className="text-sm text-muted-foreground">Audio:</span>
+					<span className="text-sm text-card-foreground">
 						{assistant.audioEnabled ? "✓ Habilitado" : "✗ Deshabilitado"}
 					</span>
 				</div>
 
-				<div className="pt-3 border-t border-gray-100">
-					<div className="flex items-center justify-between text-xs text-gray-500">
+				<div className="pt-3 border-t border-border">
+					<div className="flex items-center justify-between text-xs text-muted-foreground">
 						<span>
 							Creado: {assistant.createdAt.toLocaleDateString("es-ES")}
 						</span>

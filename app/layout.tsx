@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "@/src/core/styles/globals.css";
 import { Toaster } from "react-hot-toast";
 import { QueryProvider } from "@/src/core/providers/query-provider";
+import { ThemeProvider } from "@/src/core/providers/theme-provider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -28,25 +29,39 @@ export default function RootLayout({
 	modal: React.ReactNode;
 }>) {
 	return (
-		<html lang="es">
+		<html lang="es" suppressHydrationWarning>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground transition-colors`}
 			>
-				<QueryProvider>
-					{children}
-					{modal}
-					<Toaster
-						position="top-right"
-						toastOptions={{
-							duration: 4000,
-							style: {
-								background: "#363636",
-								color: "#fff",
-							},
-						}}
-					/>
-					{/* <div id="modal-root" /> */}
-				</QueryProvider>
+				<ThemeProvider>
+					<QueryProvider>
+						{children}
+						{modal}
+						<Toaster
+							position="top-right"
+							toastOptions={{
+								duration: 4000,
+								className: "",
+								style: {},
+								// Dark mode styles
+								success: {
+									style: {
+										background: "hsl(var(--background))",
+										color: "hsl(var(--foreground))",
+										border: "1px solid hsl(var(--border))",
+									},
+								},
+								error: {
+									style: {
+										background: "hsl(var(--destructive))",
+										color: "hsl(var(--destructive-foreground))",
+									},
+								},
+							}}
+						/>
+						{/* <div id="modal-root" /> */}
+					</QueryProvider>
+				</ThemeProvider>
 			</body>
 		</html>
 	);

@@ -44,8 +44,8 @@ export function TrainingSection({ assistantId }: TrainingSectionProps) {
 	};
 
 	return (
-		<div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-			<h2 className="text-xl font-semibold text-gray-900 mb-4">
+		<div className="card-container p-6">
+			<h2 className="text-xl font-semibold text-card-foreground mb-4">
 				Entrenamiento
 			</h2>
 
@@ -53,11 +53,11 @@ export function TrainingSection({ assistantId }: TrainingSectionProps) {
 				<div>
 					<label
 						htmlFor="rules"
-						className="block text-sm font-medium text-gray-700 mb-2"
+						className="block text-sm font-medium text-card-foreground mb-2"
 					>
 						Instrucciones y Reglas del Asistente
 					</label>
-					<p className="text-sm text-gray-500 mb-3">
+					<p className="text-sm text-muted-foreground mb-3">
 						Define cómo debe comportarse tu asistente, qué tipo de respuestas
 						debe dar, y cualquier regla específica que debe seguir.
 					</p>

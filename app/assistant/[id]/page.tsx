@@ -6,6 +6,7 @@ import {
 	AssistantLoading,
 	AssistantNotFound,
 	ChatSection,
+	ThemeToggle,
 	TrainingSection,
 } from "@/src/components";
 import { useAssistant } from "../../../src/modules/assistants/hooks/use-assistant-queries";
@@ -28,7 +29,12 @@ export default function AssistantTrainingPage({
 	}
 
 	return (
-		<div className="min-h-screen bg-gray-50">
+		<div className="min-h-screen page-background">
+			{/* Theme Toggle - Fixed position */}
+			<div className="fixed top-4 right-4 z-50">
+				<ThemeToggle />
+			</div>
+
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 				<AssistantHeader assistant={assistant} />
 
