@@ -17,7 +17,7 @@ Una aplicación web moderna para gestionar asistentes de inteligencia artificial
 - ✅ **Validaciones en tiempo real** con React Hook Form y Zod
 
 ### Tecnologías Utilizadas
-- **Next.js 15** con App Router y Parallel Routes
+- **Next.js 16** con App Router y Parallel Routes
 - **TypeScript** para tipado estático robusto
 - **Tailwind CSS** para estilos utility-first
 - **Zustand** para gestión de estado global
