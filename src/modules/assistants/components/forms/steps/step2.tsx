@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import {
 	type AssistantResponseFormData,
 	assistantResponseSchema,
-} from "../../../lib/validations/assistant-schema";
+} from "@/src/modules/assistants/validations/assistant-schema";
 
 interface Step2Props {
 	onPrevious: () => void;

@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import {
 	useAssistant,
 	useUpdateAssistant,
-} from "../../lib/hooks/use-assistant-queries";
+} from "@/src/modules/assistants/hooks/use-assistant-queries";
 
 interface TrainingSectionProps {
 	assistantId: string;

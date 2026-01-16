@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { AssistantForm } from "../../../components/forms/assistant-form";
+import { AssistantForm } from "@/src/modules/assistants/components";
 
 export default function NewAssistantPage() {
 	return (

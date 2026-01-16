@@ -1,12 +1,14 @@
 "use client";
 
 import { use } from "react";
-import { AssistantHeader } from "../../../components/sections/assistant-header";
-import { AssistantLoading } from "../../../components/sections/assistant-loading";
-import { AssistantNotFound } from "../../../components/sections/assistant-not-found";
-import { ChatSection } from "../../../components/sections/chat-section";
-import { TrainingSection } from "../../../components/sections/training-section";
-import { useAssistant } from "../../../lib/hooks/use-assistant-queries";
+import {
+	AssistantHeader,
+	AssistantLoading,
+	AssistantNotFound,
+	ChatSection,
+	TrainingSection,
+} from "@/src/components";
+import { useAssistant } from "../../../src/modules/assistants/hooks/use-assistant-queries";
 
 export default function AssistantTrainingPage({
 	params,

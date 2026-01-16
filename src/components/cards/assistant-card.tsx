@@ -4,8 +4,8 @@ import { Bot, Globe, MessageSquare, Settings, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useDeleteAssistant } from "../../lib/hooks/use-assistant-queries";
-import type { Assistant } from "../../lib/types";
+import { useDeleteAssistant } from "@/src/modules/assistants/hooks/use-assistant-queries";
+import type { Assistant } from "@/src/modules/assistants/types/assistant.types";
 import { DeleteConfirmModal } from "../modals/delete-confirm-modal";
 
 interface AssistantCardProps {

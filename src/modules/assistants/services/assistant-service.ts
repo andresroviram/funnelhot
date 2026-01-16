@@ -1,4 +1,4 @@
-import type { Assistant, CreateAssistantDto, UpdateAssistantDto } from '../types';
+import type { Assistant, CreateAssistantDto, UpdateAssistantDto } from '@/src/modules/assistants/types/assistant.types';
 
 const INITIAL_ASSISTANTS: Assistant[] = [
     {
@@ -189,7 +189,7 @@ export const deleteAssistant = async (id: string): Promise<void> => {
     return;
 };
 
-export const getAssistantResponse = async (message: string, assistantId: string): Promise<string> => {
+export const getAssistantResponse = async ({ message, assistantId }: { message: string, assistantId: string }): Promise<string> => {
     await delay(1000 + Math.random() * 1000); // 1-2 segundos
 
     if (shouldSimulateError()) {

@@ -7,13 +7,13 @@ import {
     getAssistantResponse,
     getAssistants,
     updateAssistant as updateAssistantService,
-} from "../services/assistant-service";
-import { useAssistantStore } from "../stores/assistant-store";
+} from "@/src/modules/assistants/services/assistant-service";
+import { useAssistantStore } from "../store/assistant-store";
 import type {
     Assistant,
     CreateAssistantDto,
     UpdateAssistantDto,
-} from "../types";
+} from "../types/assistant.types";
 
 export const QUERY_KEYS = {
     assistants: ["assistants"] as const,
@@ -46,7 +46,7 @@ export function useAssistant(id: string) {
     return useQuery({
         queryKey: QUERY_KEYS.assistant(id),
         queryFn: async () => {
-            if (!id || id.trim() === '') {
+            if (!id || id.trim() === "") {
                 setSelectedAssistant(null);
                 return null;
             }
@@ -58,7 +58,7 @@ export function useAssistant(id: string) {
             setSelectedAssistant(assistant || previousAssistant || null);
             return assistant || previousAssistant;
         },
-        enabled: !!id && id.trim() !== '',
+        enabled: !!id && id.trim() !== "",
         staleTime: 5 * 60 * 1000,
         retry: 2,
     });
@@ -101,7 +101,7 @@ export function useCreateAssistant() {
         onSuccess: (data: Assistant) => {
             addAssistant(data);
 
-            // queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
+            queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
 
             toast.success("Asistente creado exitosamente");
         },
@@ -169,11 +169,10 @@ export function useUpdateAssistant() {
         onSuccess: (data: Assistant) => {
             updateAssistant(data);
 
-            // queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
-            // queryClient.invalidateQueries({
-            //     queryKey: QUERY_KEYS.assistant(data.id),
-            // });
-
+            queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEYS.assistant(data.id),
+            });
 
             toast.success("Asistente actualizado exitosamente");
         },
@@ -228,7 +227,7 @@ export function useDeleteAssistant() {
         },
         onSuccess: (_, id) => {
             removeAssistant(id);
-            // queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
+            queryClient.invalidateQueries({ queryKey: QUERY_KEYS.assistants });
             queryClient.removeQueries({ queryKey: QUERY_KEYS.assistant(id) });
 
             toast.success("Asistente eliminado exitosamente");
@@ -252,13 +251,7 @@ export function useDeleteAssistant() {
 
 export function useAssistantResponse() {
     return useMutation({
-        mutationFn: ({
-            message,
-            assistantId,
-        }: {
-            message: string;
-            assistantId: string;
-        }) => getAssistantResponse(message, assistantId),
+        mutationFn: getAssistantResponse,
         onError: (error) => {
             const errorMessage =
                 error instanceof Error ? error.message : "Error al obtener respuesta";

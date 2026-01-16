@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Assistant, ChatMessage } from "../types";
+import type { Assistant, ChatMessage } from "../types/assistant.types";
 
 interface AssistantStore {
     assistants: Assistant[];

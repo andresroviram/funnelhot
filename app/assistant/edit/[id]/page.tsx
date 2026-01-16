@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { use } from "react";
-import { AssistantForm } from "../../../../components/forms/assistant-form";
+import { AssistantForm } from "@/src/modules/assistants/components";
 
 interface EditAssistantPageProps {
 	params: Promise<{ id: string }>;

@@ -1,9 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AssistantForm } from "../../../../components/forms/assistant-form";
-import { HeaderModal } from "../../../../components/ui/header-modal";
-import { Modal } from "../../../../components/ui/modal";
+import { HeaderModal, Modal } from "@/src/components";
+import { AssistantForm } from "@/src/modules/assistants/components";
 
 export default function CreateAssistantModal() {
 	const router = useRouter();

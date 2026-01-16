@@ -2,12 +2,14 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import { AssistantCard } from "../components/cards/assistant-card";
-import { LoadingGrid } from "../components/skeletons/loading-grid";
-import { EmptyState } from "../components/ui/empty-state";
-import { ErrorState } from "../components/ui/error-state";
-import { HeaderPage } from "../components/ui/header-page";
-import { useAssistants } from "../lib/hooks/use-assistant-queries";
+import {
+	AssistantCard,
+	EmptyState,
+	ErrorState,
+	HeaderPage,
+	LoadingGrid,
+} from "@/src/components";
+import { useAssistants } from "@/src/modules/assistants/hooks/use-assistant-queries";
 
 export default function HomePage() {
 	const { data: assistants, isLoading, error } = useAssistants();

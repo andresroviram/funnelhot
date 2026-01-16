@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/src/core/styles/globals.css";
 import { Toaster } from "react-hot-toast";
-import { QueryProvider } from "../components/providers/query-provider";
+import { QueryProvider } from "@/src/core/providers/query-provider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",

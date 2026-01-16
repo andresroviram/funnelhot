@@ -2,9 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { use } from "react";
-import { AssistantForm } from "../../../../../components/forms/assistant-form";
-import { HeaderModal } from "../../../../../components/ui/header-modal";
-import { Modal } from "../../../../../components/ui/modal";
+import { HeaderModal, Modal } from "@/src/components";
+import { AssistantForm } from "@/src/modules/assistants/components";
 
 interface EditAssistantModalProps {
 	params: Promise<{ id: string }>;

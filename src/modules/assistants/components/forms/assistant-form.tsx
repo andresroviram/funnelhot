@@ -2,18 +2,20 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AssistantFormSkeleton, StepIndicator } from "@/src/components";
 import {
 	useAssistant,
 	useCreateAssistant,
 	useUpdateAssistant,
-} from "../../lib/hooks/use-assistant-queries";
-import type { CreateAssistantDto, UpdateAssistantDto } from "../../lib/types";
+} from "@/src/modules/assistants/hooks/use-assistant-queries";
+import type {
+	CreateAssistantDto,
+	UpdateAssistantDto,
+} from "@/src/modules/assistants/types/assistant.types";
 import type {
 	AssistantBasicFormData,
 	AssistantResponseFormData,
-} from "../../lib/validations/assistant-schema";
-import { AssistantFormSkeleton } from "../skeletons/assistant-form-skeleton";
-import { StepIndicator } from "../ui/step-indicator";
+} from "@/src/modules/assistants/validations/assistant-schema";
 import { Step1 } from "./steps/step1";
 import { Step2 } from "./steps/step2";
 

@@ -2,9 +2,9 @@
 
 import { Bot, RotateCcw, Send } from "lucide-react";
 import { useState } from "react";
-import { useAssistantResponse } from "../../lib/hooks/use-assistant-queries";
-import { useAssistantStore } from "../../lib/stores/assistant-store";
-import type { ChatMessage } from "../../lib/types";
+import { useAssistantResponse } from "@/src/modules/assistants/hooks/use-assistant-queries";
+import { useAssistantStore } from "@/src/modules/assistants/store/assistant-store";
+import type { ChatMessage } from "@/src/modules/assistants/types/assistant.types";
 
 interface ChatSectionProps {
 	assistantId: string;
